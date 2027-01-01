@@ -1,0 +1,76 @@
+modLoader="javafml" #mandatory
+
+loaderVersion="[2,]" #mandatory
+
+license="${mod_license}"
+
+issueTrackerURL="https://github.com/wdiscute/apothecary/issues" #optional
+
+[[mods]] #mandatory
+modId="apothecary"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://cloudywd.dev/mods/apothecary/"
+updateJSONURL="https://cloudywd.dev/mods/apothecary/updates.json"
+authors="${mod_authors}" #optional
+description='''Apothecary
+
+Credits:
+wdiscute - Main Developer
+'''
+
+[[mixins]]
+config="apothecary.mixins.json"
+
+[[dependencies.apothecary]] #optional
+modId="neoforge" #mandatory
+type="required" #mandatory
+versionRange="${neo_version_range}" #mandatory
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.apothecary]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.apothecary]]
+modId="wdutils"
+type="required"
+versionRange="[4.3,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.apothecary]]
+modId="libtooltips"
+type="required"
+versionRange="[4.0,)"
+ordering="AFTER"
+side="CLIENT"
+referralUrl="https://modrinth.com/mod/libtooltips"
+
+[[dependencies.apothecary]]
+modId="fancytabsections"
+type="required"
+versionRange="[7.0,)"
+ordering="AFTER"
+side="BOTH"
+referralUrl="https://modrinth.com/mod/fancytabsections"
+
+[[dependencies.apothecary]]
+modId="jei"
+type="optional"
+versionRange="[19.19.0.219,)"
+ordering="NONE"
+side="CLIENT"
+referralUrl="https://modrinth.com/mod/jei"
+
+[[dependencies.apothecary]]
+modId="emi"
+type="optional"
+versionRange="[1.1.7,)"
+ordering="NONE"
+side="CLIENT"
+referralUrl="https://modrinth.com/mod/emi"
