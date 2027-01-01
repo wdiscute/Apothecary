@@ -1,3 +1,17 @@
 {
-  "itemGroup.apothecary.apothecary": "Apothecary"
+  "itemGroup.apothecary.apothecary" : "Apothecary",
+  "section.apothecary.flowers" : "Flowers",
+
+  "block.apothecary.duskplume" : "Duskplume",
+  "block.apothecary.moonbell" : "Moonbell",
+  "block.apothecary.snowpuff" : "Snowpuff",
+
+  "message.apothecary.not_grown" : "This flower is not fully grown yet",
+
+  "jade.apothecary.regrows_in" : "Regrows in %s",
+  "jade.apothecary.days_hours" : "%sd %sh",
+  "jade.apothecary.days" : "%sd",
+  "jade.apothecary.hours" : "%sh",
+
+  "config.jade.plugin_apothecary.flower_regrowth" : "Flower Regrowth"
 }

@@ -35,6 +35,7 @@ public class Apothecary
         APRecipes.register(modEventBus);
         APMenuTypes.register(modEventBus);
         APDataAttachments.register(modEventBus);
+        APDataMaps.register(modEventBus);
         APLootModifiers.register(modEventBus);
         APStats.register(modEventBus);
         APAttributes.register(modEventBus);

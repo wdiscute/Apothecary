@@ -29,6 +29,9 @@ public class DGAPDataGenerators
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
+        //block models
+        gen.addProvider(event.includeServer(), new DGAPBlockModelProvider(output, existingFileHelper));
+
         //item models
         gen.addProvider(event.includeServer(), new DGAPItemModelProvider(output, existingFileHelper));
 
@@ -45,6 +48,9 @@ public class DGAPDataGenerators
                 List.of(
                         new LootTableProvider.SubProviderEntry(DGAPBlockLootTableProvider::new, LootContextParamSets.BLOCK)
                 ), lookupProvider));
+
+        //data maps
+        gen.addProvider(event.includeServer(), new DGAPDataMapProvider(output, lookupProvider));
 
         //recipes
         gen.addProvider(event.includeServer(), new DGAPRecipeProvider(output, lookupProvider));

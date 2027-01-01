@@ -68,6 +68,15 @@ dependencies {
     //JEI
     compileOnly "mezz.jei:jei-1.21.1-neoforge:19.76.1.484"
     runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.76.1.484"
+
+    //jade
+    compileOnly "maven.modrinth:jade:15.10.6+neoforge"
+    runtimeOnly "maven.modrinth:jade:15.10.6+neoforge"
+
+    //shaders
+    compileOnly "maven.modrinth:iris:t3ruzodq"
+    runtimeOnly "maven.modrinth:sodium:Pb3OXVqC"
+    runtimeOnly "maven.modrinth:iris:t3ruzodq"
 }
 
 publishing {

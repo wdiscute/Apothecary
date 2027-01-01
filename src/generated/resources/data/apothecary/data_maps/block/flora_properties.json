@@ -1,0 +1,13 @@
+{
+  "values": {
+    "apothecary:duskplume": {
+      "regrow_hours": 24
+    },
+    "apothecary:moonbell": {
+      "regrow_hours": 24
+    },
+    "apothecary:snowpuff": {
+      "regrow_hours": 24
+    }
+  }
+}
