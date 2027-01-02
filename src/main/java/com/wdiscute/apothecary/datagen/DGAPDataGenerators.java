@@ -52,6 +52,9 @@ public class DGAPDataGenerators
         //data maps
         gen.addProvider(event.includeServer(), new DGAPDataMapProvider(output, lookupProvider));
 
+        //data entries
+        DGAPDataEntriesProvider.start(gen, output);
+
         //recipes
         gen.addProvider(event.includeServer(), new DGAPRecipeProvider(output, lookupProvider));
     }

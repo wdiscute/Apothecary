@@ -26,14 +26,14 @@ public class MoonbellBlockEntity extends AbstractFlowerBlockEntity
     @Override
     public void spawnAmbientParticles()
     {
-        if (level.random.nextInt(40) != 0) return;
+        if (level.random.nextInt(600) != 0) return;
 
         //hangs under the bell
         Vec3 pos = getBloomPos();
         double x = pos.x + (level.random.nextDouble() - 0.5) * 0.5;
         double y = pos.y - 0.2 + (level.random.nextDouble() - 0.5) * 0.2;
         double z = pos.z + (level.random.nextDouble() - 0.5) * 0.5;
-        level.addParticle(APParticles.MOONBELL_GLOW.get(), x, y, z, 0, 0, 0);
+        level.addParticle(getParticle(APParticles.MOONBELL_GLOW.get()), x, y, z, 0, 0, 0);
     }
 
     @Override
@@ -45,7 +45,7 @@ public class MoonbellBlockEntity extends AbstractFlowerBlockEntity
             double x = pos.x + (level.random.nextDouble() - 0.5) * 0.4;
             double y = pos.y + (level.random.nextDouble() - 0.5) * 0.4;
             double z = pos.z + (level.random.nextDouble() - 0.5) * 0.4;
-            level.addParticle(APParticles.MOONBELL_GLOW.get(), x, y, z, (x - pos.x) * 0.3, (y - pos.y) * 0.3, (z - pos.z) * 0.3);
+            level.addParticle(getParticle(APParticles.MOONBELL_GLOW.get()), x, y, z, (x - pos.x) * 0.3, (y - pos.y) * 0.3, (z - pos.z) * 0.3);
         }
     }
 

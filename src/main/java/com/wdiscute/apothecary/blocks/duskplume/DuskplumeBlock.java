@@ -9,15 +9,15 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class DuskplumeBlock extends AbstractFlowerBlock
 {
-    public DuskplumeBlock(Properties properties)
+    public DuskplumeBlock(Properties properties, int light, int[] particleColors)
     {
-        super(properties);
+        super(properties, light, particleColors);
     }
 
     @Override
     protected MapCodec<? extends BushBlock> codec()
     {
-        return simpleCodec(DuskplumeBlock::new);
+        return simpleCodec(o -> new DuskplumeBlock(o, light, particleColors));
     }
 
     @Override

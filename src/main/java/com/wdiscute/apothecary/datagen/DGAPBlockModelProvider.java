@@ -5,6 +5,7 @@ import com.wdiscute.apothecary.registry.APBlocks;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 public class DGAPBlockModelProvider extends BlockStateProvider
 {
@@ -16,12 +17,21 @@ public class DGAPBlockModelProvider extends BlockStateProvider
     @Override
     protected void registerStatesAndModels()
     {
-        //placeholder particle
-        simpleBlock(APBlocks.DUSKPLUME.get(), models().getBuilder("duskplume")
-                .texture("particle", mcLoc("block/allium")));
-        simpleBlock(APBlocks.MOONBELL.get(), models().getBuilder("moonbell")
-                .texture("particle", mcLoc("block/blue_orchid")));
-        simpleBlock(APBlocks.SNOWPUFF.get(), models().getBuilder("snowpuff")
-                .texture("particle", mcLoc("block/white_tulip")));
+        //placeholder particles
+        flower(APBlocks.PURPLE_DUSKPLUME, "allium");
+        flower(APBlocks.RED_DUSKPLUME, "poppy");
+        flower(APBlocks.BLUE_DUSKPLUME, "cornflower");
+        flower(APBlocks.BLUE_MOONBELL, "blue_orchid");
+        flower(APBlocks.YELLOW_MOONBELL, "orange_tulip");
+        flower(APBlocks.PINK_MOONBELL, "pink_tulip");
+        flower(APBlocks.WHITE_SNOWPUFF, "white_tulip");
+        flower(APBlocks.YELLOW_SNOWPUFF, "dandelion");
+        flower(APBlocks.GRAY_SNOWPUFF, "azure_bluet");
+    }
+
+    private void flower(DeferredBlock<?> block, String particle)
+    {
+        simpleBlock(block.get(), models().getBuilder(block.getId().getPath())
+                .texture("particle", mcLoc("block/" + particle)));
     }
 }

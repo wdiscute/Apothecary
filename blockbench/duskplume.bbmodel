@@ -3048,8 +3048,8 @@
  ],
  "textures": [
   {
-   "path": "E:\\Apothecary\\src\\main\\resources\\assets\\apothecary\\textures\\entity\\duskplume.png",
-   "name": "duskplume.png",
+   "path": "E:\\Apothecary\\src\\main\\resources\\assets\\apothecary\\textures\\entity\\purple_duskplume.png",
+   "name": "purple_duskplume.png",
    "folder": "",
    "namespace": "",
    "id": "0",

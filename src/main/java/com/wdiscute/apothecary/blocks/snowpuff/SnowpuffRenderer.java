@@ -18,7 +18,7 @@ public class SnowpuffRenderer extends AbstractFlowerRenderer<SnowpuffBlockEntity
     @Override
     public void renderModel(SnowpuffBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay)
     {
-        model.root.render(poseStack, getConsumer(bufferSource, RenderType.entityCutout(SnowpuffModel.TEXTURE)), packedLight, packedOverlay);
+        model.root.render(poseStack, getConsumer(bufferSource, RenderType.entityCutout(getTexture(be, ""))), packedLight, packedOverlay);
 
         //leaves and stem in the biome's grass color
         model.root.render(poseStack, getConsumer(bufferSource, RenderType.entityTranslucentCull(SnowpuffModel.GRASS_TEXTURE)), packedLight, packedOverlay, getGrassColor(be));

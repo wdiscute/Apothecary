@@ -1,11 +1,16 @@
 package com.wdiscute.apothecary.blocks;
 
 import com.mojang.serialization.Codec;
+import com.wdiscute.apothecary.mutation.FlowerMutation;
+import com.wdiscute.apothecary.registry.APDataEntries;
 import com.wdiscute.apothecary.registry.APDataMaps;
 import com.wdiscute.utils.TickableBlockEntity;
 import com.wdiscute.utils.ValueHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -28,12 +33,16 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class AbstractFlowerBlockEntity extends BlockEntity implements TickableBlockEntity
 {
     //block events
     public static final int WIGGLE = 0;
     public static final int HARVEST = 1;
     public static final int REGROWN = 2;
+    public static final int MUTATED = 3;
 
     //ticks the wiggle lasts
     public static final int WIGGLE_TICKS = 15;
@@ -79,6 +88,13 @@ public abstract class AbstractFlowerBlockEntity extends BlockEntity implements T
     public abstract void spawnAmbientParticles();
 
     public abstract void spawnBurstParticles(int amount);
+
+    //random color of this variation
+    public ColorParticleOption getParticle(ParticleType<ColorParticleOption> type)
+    {
+        int[] colors = ((AbstractFlowerBlock) getBlockState().getBlock()).particleColors;
+        return ColorParticleOption.create(type, colors[level.random.nextInt(colors.length)]);
+    }
 
     public FloraProperties getFloraProperties()
     {
@@ -178,6 +194,58 @@ public abstract class AbstractFlowerBlockEntity extends BlockEntity implements T
             lastTickHour = hour;
         else
             lastTickHour++;
+
+        if (!tryMutate(sl))
+            grow(sl);
+    }
+
+    //rolls every mutation that fits, true if one happened
+    public boolean tryMutate(ServerLevel sl)
+    {
+        List<FlowerMutation> mutations = new ArrayList<>();
+        for (FlowerMutation mutation : APDataEntries.FLOWER_MUTATIONS.get())
+        {
+            if (mutation.matches(sl, worldPosition, getBlockState(), lastTickHour))
+                mutations.add(mutation);
+        }
+
+        if (mutations.isEmpty()) return false;
+
+        mutate(sl, mutations.get(sl.random.nextInt(mutations.size())).to());
+        return true;
+    }
+
+    public void mutate(ServerLevel sl, Block block)
+    {
+        BlockState state = block.defaultBlockState();
+        if (block instanceof AbstractFlowerBlock)
+        {
+            state = state.setValue(AbstractFlowerBlock.FACING, getBlockState().getValue(AbstractFlowerBlock.FACING));
+            state = state.setValue(AbstractFlowerBlock.GROWN, getBlockState().getValue(AbstractFlowerBlock.GROWN));
+        }
+
+        sl.setBlockAndUpdate(worldPosition, state);
+        sl.playSound(null, worldPosition, SoundEvents.CHORUS_FLOWER_GROW, SoundSource.BLOCKS, 0.5F, 1.4F);
+
+        if (sl.getBlockEntity(worldPosition) instanceof AbstractFlowerBlockEntity be)
+        {
+            //keeps growing from where this one was
+            be.progress = progress;
+            be.lastTickHour = lastTickHour;
+            sl.blockEvent(worldPosition, block, MUTATED, 0);
+            be.grow(sl);
+        }
+        else
+        {
+            Vec3 pos = getBloomPos();
+            sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.x, pos.y, pos.z, 10, 0.2, 0.2, 0.2, 0);
+        }
+    }
+
+    //one hour of growth
+    public void grow(ServerLevel sl)
+    {
+        if (isGrown()) return;
 
         progress += 1.0 / getRegrowHours();
 
@@ -311,6 +379,9 @@ public abstract class AbstractFlowerBlockEntity extends BlockEntity implements T
         }
 
         if (id == REGROWN)
+            spawnBurstParticles(15);
+
+        if (id == MUTATED)
             spawnBurstParticles(15);
 
         return true;

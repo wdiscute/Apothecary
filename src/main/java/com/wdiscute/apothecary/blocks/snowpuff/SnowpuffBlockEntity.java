@@ -26,14 +26,14 @@ public class SnowpuffBlockEntity extends AbstractFlowerBlockEntity
     @Override
     public void spawnAmbientParticles()
     {
-        if (level.random.nextInt(100) != 0) return;
+        if (level.random.nextInt(1000) != 0) return;
 
         //loose fluff around the puff
         Vec3 pos = getBloomPos();
         double x = pos.x + (level.random.nextDouble() - 0.5) * 0.55;
         double y = pos.y + (level.random.nextDouble() - 0.5) * 0.5;
         double z = pos.z + (level.random.nextDouble() - 0.5) * 0.55;
-        level.addParticle(APParticles.SNOWPUFF_FLUFF.get(), x, y, z, 0, 0, 0);
+        level.addParticle(getParticle(APParticles.SNOWPUFF_FLUFF.get()), x, y, z, 0, 0, 0);
     }
 
     @Override
@@ -45,7 +45,7 @@ public class SnowpuffBlockEntity extends AbstractFlowerBlockEntity
             double x = pos.x + (level.random.nextDouble() - 0.5) * 0.45;
             double y = pos.y + (level.random.nextDouble() - 0.5) * 0.45;
             double z = pos.z + (level.random.nextDouble() - 0.5) * 0.45;
-            level.addParticle(APParticles.SNOWPUFF_FLUFF.get(), x, y, z, (x - pos.x) * 0.4, level.random.nextDouble() * 0.08, (z - pos.z) * 0.4);
+            level.addParticle(getParticle(APParticles.SNOWPUFF_FLUFF.get()), x, y, z, (x - pos.x) * 0.4, level.random.nextDouble() * 0.08, (z - pos.z) * 0.4);
         }
     }
 

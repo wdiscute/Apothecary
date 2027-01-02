@@ -9,15 +9,15 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class MoonbellBlock extends AbstractFlowerBlock
 {
-    public MoonbellBlock(Properties properties)
+    public MoonbellBlock(Properties properties, int light, int[] particleColors)
     {
-        super(properties.lightLevel(o -> o.getValue(GROWN) ? 10 : 0));
+        super(properties, light, particleColors);
     }
 
     @Override
     protected MapCodec<? extends BushBlock> codec()
     {
-        return simpleCodec(MoonbellBlock::new);
+        return simpleCodec(o -> new MoonbellBlock(o, light, particleColors));
     }
 
     @Override

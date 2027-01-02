@@ -3025,8 +3025,8 @@
  ],
  "textures": [
   {
-   "path": "E:\\Apothecary\\src\\main\\resources\\assets\\apothecary\\textures\\entity\\moonbell.png",
-   "name": "moonbell.png",
+   "path": "E:\\Apothecary\\src\\main\\resources\\assets\\apothecary\\textures\\entity\\blue_moonbell.png",
+   "name": "blue_moonbell.png",
    "folder": "",
    "namespace": "",
    "id": "0",
@@ -3046,8 +3046,8 @@
    "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAD1ElEQVR4nO2YXUgUURTHz11HMzVb3EpdJSUKMmIrCvpEfAsiKOqpWiQoInwMWewDopcSiR4lpCBis7eeLOhNpK+XshaRQgoTG9NaW3Wz9asb52637szOOju56obnB8M595yzM/M/997Z3QEgCIIgCIIgiCUJUwdHWnzcqujBmZChTnK8rcGyvvVgY0K9vz1oqA3W+A01J18+M+TvbN9jyJ/t6TXkb26odJRvGBo15BvXFIq8C5Y42nxfAGd2euwDaCvWgWplvKBsH8RGdTjn2w03Qs8ht9ArxjijaHFshZxx98oiiIwMJ1iccTm2Qq4ILdmyV1Frcr0HZq1t2H8NoA1sz2mmufejsHWVFXAjpBtyshFmi7Wt38Zsz23VIGkZiot9n4yLy88BO9+94TDMREPCzyrwzepfPPoQmp7es71B8+pQrbi+hXh1dSQTl4rVnIhHP1XxSOPj88K6CjbDz2iXpU0HKEZaXBVI88iwGJsfhgnND0e+CMcDqyEVH6D/z4enRu397JLjENh7QqwEadUmWH1jzIWbDuvZzsse7nErIm38srIyyC4s/yPSzrd7ZqS7AfAvDQAHYAOckOw3RKbA5vPkzZFJy+bWuXNSvm70B591ggqWszlpcMECMDw+abCZhGshLlKUl5OxTWDpPmFwfMbRM8Wfl8UWcwtokGZ69QmIvZ2G3I1aStZMZ59RcE/8Sygp5vpta501hEGG8Xl89hm3oyTvP28A53NrAGPOGuCCJY4GGUZ0cLHvYInBmu5O8SF9AtZ4l4mA9AO12WIv2eXrG6McxxhHpB+pqoavH2dgINwPpZ5yWFWRJfLm2K1Dr8R5Lrcf41dq7hv2rznWdDvGA6dymdk3w19f4IOhDuEX+6qBbb0q6nh7QDxfWE0TM2yBqh35ENbjX0mqj3i8mjjUvAoKxrxaj0QczAIK/TTyziDYHEPBp4/iJMSECOmbmyDFvwnF/yJvgQ4Rg64+gP74ixYe9HPmD4rPaXjDpeK9QvzGVV9izg8YX9hYgjONMzwQBmFxjJhjUqjIV8QFY11C7D1AkZuJRmBe9VWk+P3Xu4XAx/WbODahpPaJ5WrRUNBa5bWb6kvBu9YD6L/j3jyAF5BYE9aNvipaNkP6akwKxW0BUC4Ey7wau/V7ptUZt9oCZqGyEcm2gAsFoyi0qq82RB8H6NPjB/pqXi55uVWkL/e2BMdWMVggeGczh5WVgIfwVboif398qH4q+UfdnGMMrerLfPElLeF8VrH5hrcc4OqR1pN32TSQIAiCIAiCIAiCIAiCIAiCIAiCIAhYbH4B3Xyrxng0xaQAAAAASUVORK5CYII="
   },
   {
-   "path": "E:\\Apothecary\\src\\main\\resources\\assets\\apothecary\\textures\\entity\\moonbell_glow.png",
-   "name": "moonbell_glow.png",
+   "path": "E:\\Apothecary\\src\\main\\resources\\assets\\apothecary\\textures\\entity\\blue_moonbell_glow.png",
+   "name": "blue_moonbell_glow.png",
    "folder": "",
    "namespace": "",
    "id": "1",

@@ -16,7 +16,7 @@ public class DuskplumeRenderer extends AbstractFlowerRenderer<DuskplumeBlockEnti
     @Override
     public void renderModel(DuskplumeBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay)
     {
-        model.root.render(poseStack, bufferSource.getBuffer(RenderType.entityCutout(DuskplumeModel.TEXTURE)), packedLight, packedOverlay);
+        model.root.render(poseStack, bufferSource.getBuffer(RenderType.entityCutout(getTexture(be, ""))), packedLight, packedOverlay);
 
         //leaves and stem in the biome's grass color
         model.root.render(poseStack, bufferSource.getBuffer(RenderType.entityTranslucentCull(DuskplumeModel.GRASS_TEXTURE)), packedLight, packedOverlay, getGrassColor(be));

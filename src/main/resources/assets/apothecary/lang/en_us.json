@@ -2,9 +2,15 @@
   "itemGroup.apothecary.apothecary" : "Apothecary",
   "section.apothecary.flowers" : "Flowers",
 
-  "block.apothecary.duskplume" : "Duskplume",
-  "block.apothecary.moonbell" : "Moonbell",
-  "block.apothecary.snowpuff" : "Snowpuff",
+  "block.apothecary.purple_duskplume" : "Purple Duskplume",
+  "block.apothecary.red_duskplume" : "Red Duskplume",
+  "block.apothecary.blue_duskplume" : "Blue Duskplume",
+  "block.apothecary.blue_moonbell" : "Blue Moonbell",
+  "block.apothecary.yellow_moonbell" : "Yellow Moonbell",
+  "block.apothecary.pink_moonbell" : "Pink Moonbell",
+  "block.apothecary.white_snowpuff" : "White Snowpuff",
+  "block.apothecary.yellow_snowpuff" : "Yellow Snowpuff",
+  "block.apothecary.gray_snowpuff" : "Gray Snowpuff",
 
   "message.apothecary.not_grown" : "This flower is not fully grown yet",
 

@@ -14,9 +14,7 @@ public class MoonbellModel extends AbstractFlowerModel
 {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Apothecary.rl("moonbell"), "main");
 
-    public static final ResourceLocation TEXTURE = Apothecary.rl("textures/entity/moonbell.png");
     public static final ResourceLocation GRASS_TEXTURE = Apothecary.rl("textures/entity/moonbell_grass.png");
-    public static final ResourceLocation GLOW_TEXTURE = Apothecary.rl("textures/entity/moonbell_glow.png");
 
     public final ModelPart[] stems = new ModelPart[7];
     public final ModelPart flower;

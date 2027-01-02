@@ -1,12 +1,30 @@
 {
   "values": {
-    "apothecary:duskplume": {
+    "apothecary:blue_duskplume": {
       "regrow_hours": 24
     },
-    "apothecary:moonbell": {
+    "apothecary:blue_moonbell": {
       "regrow_hours": 24
     },
-    "apothecary:snowpuff": {
+    "apothecary:gray_snowpuff": {
+      "regrow_hours": 24
+    },
+    "apothecary:pink_moonbell": {
+      "regrow_hours": 24
+    },
+    "apothecary:purple_duskplume": {
+      "regrow_hours": 24
+    },
+    "apothecary:red_duskplume": {
+      "regrow_hours": 24
+    },
+    "apothecary:white_snowpuff": {
+      "regrow_hours": 24
+    },
+    "apothecary:yellow_moonbell": {
+      "regrow_hours": 24
+    },
+    "apothecary:yellow_snowpuff": {
       "regrow_hours": 24
     }
   }

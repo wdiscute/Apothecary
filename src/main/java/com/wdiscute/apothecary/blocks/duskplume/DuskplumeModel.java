@@ -14,7 +14,6 @@ public class DuskplumeModel extends AbstractFlowerModel
 {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Apothecary.rl("duskplume"), "main");
 
-    public static final ResourceLocation TEXTURE = Apothecary.rl("textures/entity/duskplume.png");
     public static final ResourceLocation GRASS_TEXTURE = Apothecary.rl("textures/entity/duskplume_grass.png");
 
     public final ModelPart leaves;

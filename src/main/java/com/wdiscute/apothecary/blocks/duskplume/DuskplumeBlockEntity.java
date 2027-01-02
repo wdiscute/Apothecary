@@ -23,14 +23,14 @@ public class DuskplumeBlockEntity extends AbstractFlowerBlockEntity
     @Override
     public void spawnAmbientParticles()
     {
-        if (level.random.nextInt(80) != 0) return;
+        if (level.random.nextInt(800) != 0) return;
 
         //falls from anywhere on the spike
         Vec3 pos = getBloomPos();
         double x = pos.x + (level.random.nextDouble() - 0.5) * 0.3;
         double y = pos.y + (level.random.nextDouble() - 0.5) * 0.8;
         double z = pos.z + (level.random.nextDouble() - 0.5) * 0.3;
-        level.addParticle(APParticles.DUSKPLUME_PETAL.get(), x, y, z, 0, 0, 0);
+        level.addParticle(getParticle(APParticles.DUSKPLUME_PETAL.get()), x, y, z, 0, 0, 0);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class DuskplumeBlockEntity extends AbstractFlowerBlockEntity
             double x = pos.x + (level.random.nextDouble() - 0.5) * 0.3;
             double y = pos.y + (level.random.nextDouble() - 0.5) * 0.7;
             double z = pos.z + (level.random.nextDouble() - 0.5) * 0.3;
-            level.addParticle(APParticles.DUSKPLUME_PETAL.get(), x, y, z, (x - pos.x) * 0.5, level.random.nextDouble() * 0.1, (z - pos.z) * 0.5);
+            level.addParticle(getParticle(APParticles.DUSKPLUME_PETAL.get()), x, y, z, (x - pos.x) * 0.5, level.random.nextDouble() * 0.1, (z - pos.z) * 0.5);
         }
     }
 }

@@ -14,7 +14,6 @@ public class SnowpuffModel extends AbstractFlowerModel
 {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Apothecary.rl("snowpuff"), "main");
 
-    public static final ResourceLocation TEXTURE = Apothecary.rl("textures/entity/snowpuff.png");
     public static final ResourceLocation GRASS_TEXTURE = Apothecary.rl("textures/entity/snowpuff_grass.png");
 
     public final ModelPart stem;

@@ -6,6 +6,8 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.phys.AABB;
 
@@ -20,6 +22,12 @@ public abstract class AbstractFlowerRenderer<T extends AbstractFlowerBlockEntity
 
     //poseStack is already moved and rotated to the block
     public abstract void renderModel(T be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay);
+
+    //named after the block, each variation has its own
+    public ResourceLocation getTexture(T be, String suffix)
+    {
+        return BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock()).withPath(o -> "textures/entity/" + o + suffix + ".png");
+    }
 
     public int getGrassColor(T be)
     {

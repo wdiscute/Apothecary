@@ -20,8 +20,14 @@ public class DGAPDataMapProvider extends DataMapProvider
     protected void gather(HolderLookup.Provider provider)
     {
         builder(APDataMaps.FLORA_PROPERTIES)
-                .add(APBlocks.DUSKPLUME, new FloraProperties(24), false)
-                .add(APBlocks.MOONBELL, new FloraProperties(24), false)
-                .add(APBlocks.SNOWPUFF, new FloraProperties(24), false);
+                .add(APBlocks.PURPLE_DUSKPLUME, new FloraProperties(24), false)
+                .add(APBlocks.RED_DUSKPLUME, new FloraProperties(24), false)
+                .add(APBlocks.BLUE_DUSKPLUME, new FloraProperties(24), false)
+                .add(APBlocks.BLUE_MOONBELL, new FloraProperties(24), false)
+                .add(APBlocks.YELLOW_MOONBELL, new FloraProperties(24), false)
+                .add(APBlocks.PINK_MOONBELL, new FloraProperties(24), false)
+                .add(APBlocks.WHITE_SNOWPUFF, new FloraProperties(24), false)
+                .add(APBlocks.YELLOW_SNOWPUFF, new FloraProperties(24), false)
+                .add(APBlocks.GRAY_SNOWPUFF, new FloraProperties(24), false);
     }
 }

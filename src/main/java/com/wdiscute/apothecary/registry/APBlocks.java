@@ -1,5 +1,6 @@
 package com.wdiscute.apothecary.registry;
 
+import com.wdiscute.apothecary.APColors;
 import com.wdiscute.apothecary.Apothecary;
 import com.wdiscute.apothecary.blocks.FlowerBlockItem;
 import com.wdiscute.apothecary.blocks.duskplume.DuskplumeBlock;
@@ -19,9 +20,17 @@ public interface APBlocks
 {
     DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Apothecary.MOD_ID);
 
-    DeferredBlock<DuskplumeBlock> DUSKPLUME = registerFlower("duskplume", () -> new DuskplumeBlock(BlockBehaviour.Properties.of()));
-    DeferredBlock<MoonbellBlock> MOONBELL = registerFlower("moonbell", () -> new MoonbellBlock(BlockBehaviour.Properties.of()));
-    DeferredBlock<SnowpuffBlock> SNOWPUFF = registerFlower("snowpuff", () -> new SnowpuffBlock(BlockBehaviour.Properties.of()));
+    DeferredBlock<DuskplumeBlock> PURPLE_DUSKPLUME = registerFlower("purple_duskplume", () -> new DuskplumeBlock(BlockBehaviour.Properties.of(), 0, APColors.PURPLE_DUSKPLUME));
+    DeferredBlock<DuskplumeBlock> RED_DUSKPLUME = registerFlower("red_duskplume", () -> new DuskplumeBlock(BlockBehaviour.Properties.of(), 0, APColors.RED_DUSKPLUME));
+    DeferredBlock<DuskplumeBlock> BLUE_DUSKPLUME = registerFlower("blue_duskplume", () -> new DuskplumeBlock(BlockBehaviour.Properties.of(), 0, APColors.BLUE_DUSKPLUME));
+
+    DeferredBlock<MoonbellBlock> BLUE_MOONBELL = registerFlower("blue_moonbell", () -> new MoonbellBlock(BlockBehaviour.Properties.of(), 10, APColors.BLUE_MOONBELL));
+    DeferredBlock<MoonbellBlock> YELLOW_MOONBELL = registerFlower("yellow_moonbell", () -> new MoonbellBlock(BlockBehaviour.Properties.of(), 10, APColors.YELLOW_MOONBELL));
+    DeferredBlock<MoonbellBlock> PINK_MOONBELL = registerFlower("pink_moonbell", () -> new MoonbellBlock(BlockBehaviour.Properties.of(), 10, APColors.PINK_MOONBELL));
+
+    DeferredBlock<SnowpuffBlock> WHITE_SNOWPUFF = registerFlower("white_snowpuff", () -> new SnowpuffBlock(BlockBehaviour.Properties.of(), 0, APColors.WHITE_SNOWPUFF));
+    DeferredBlock<SnowpuffBlock> YELLOW_SNOWPUFF = registerFlower("yellow_snowpuff", () -> new SnowpuffBlock(BlockBehaviour.Properties.of(), 0, APColors.YELLOW_SNOWPUFF));
+    DeferredBlock<SnowpuffBlock> GRAY_SNOWPUFF = registerFlower("gray_snowpuff", () -> new SnowpuffBlock(BlockBehaviour.Properties.of(), 0, APColors.GRAY_SNOWPUFF));
 
     private static <T extends Block> DeferredBlock<T> registerFlower(String name, Supplier<T> block)
     {

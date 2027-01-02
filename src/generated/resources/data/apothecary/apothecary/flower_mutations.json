@@ -1,0 +1,13 @@
+{
+  "add": [
+    {
+      "conditions": {
+        "chance": 0.5,
+        "nearby_blocks": "#apothecary:duskplumes",
+        "time": "night"
+      },
+      "from": "#apothecary:moonbells",
+      "to": "minecraft:blue_orchid"
+    }
+  ]
+}

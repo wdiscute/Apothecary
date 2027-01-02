@@ -38,14 +38,20 @@ public abstract class AbstractFlowerBlock extends BushBlock implements EntityBlo
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty GROWN = BooleanProperty.create("grown");
 
-    public AbstractFlowerBlock(Properties properties)
+    public final int light;
+    public final int[] particleColors;
+
+    public AbstractFlowerBlock(Properties properties, int light, int[] particleColors)
     {
         super(properties
                 .noCollission()
                 .strength(0.7F)
                 .noLootTable()
+                .lightLevel(o -> o.getValue(GROWN) ? light : 0)
                 .sound(SoundType.GRASS));
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.SOUTH).setValue(GROWN, true));
+        this.light = light;
+        this.particleColors = particleColors;
     }
 
     @Override
